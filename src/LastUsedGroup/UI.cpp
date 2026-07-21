@@ -18,6 +18,8 @@ class $modify(SetupTriggerPopup) {
 
     bool init(EffectGameObject* trigger, CCArray* triggers, float width, float height, int background) {
         if (!SetupTriggerPopup::init(trigger, triggers, width, height, background)) return false;
+
+        if (!Mod::get()->getSettingValue<bool>("show-last-group-label")) return true;
         
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),

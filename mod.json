@@ -20,5 +20,17 @@
 		"enhancement",
 		"interface",
 		"utility"
-	]
+	],
+	"settings": {
+		"title": {
+			"type": "title",
+			"name": "Mod settings"
+		},
+		"show-last-group-label": {
+			"name": "Show last used group label",
+			"type": "bool",
+			"description": "Shows last used group near the group labels in triggers (very buggy)",
+			"default": false
+		}
+	}
 }

@@ -1,4 +1,5 @@
 #include "GroupScannerPopup.hpp"
+#include "Geode/cocos/CCDirector.h"
 #include "Geode/cocos/cocoa/CCObject.h"
 #include "Geode/cocos/label_nodes/CCLabelBMFont.h"
 #include "Geode/cocos/menu_nodes/CCMenu.h"
@@ -21,19 +22,21 @@ GroupScannerPopup* GroupScannerPopup::create() {
 bool GroupScannerPopup::init() {
     if (!Popup::init(370.f, 240.f)) return false;
 
+    auto winSize = CCDirector::get()->getWinSize();
+
     this->m_page = 0;
 
     this->setID("group-scanner-popup");
 
     this->m_title = CCLabelBMFont::create("Wasted Groups", "bigFont.fnt");
     this->m_title->setID("title");
-    this->m_title->setPosition({280.f, 280.f});
+    this->m_title->setPosition({winSize.width / 2, 280.f});
     this->m_title->setScale(0.75f);
     this->addChild(m_title);
 
     this->m_nextPageMenu = CCMenu::create();
     this->m_nextPageMenu->setID("next-page-menu");
-    this->m_nextPageMenu->setPositionX(489.f);
+    this->m_nextPageMenu->setPositionX(winSize.width / 2 + 210.f);
     this->addChild(this->m_nextPageMenu);
     if (GroupScanner::get()->m_wastedGroupVec.size() <= ((this->m_page + 1) * 15))
         this->m_nextPageMenu->setVisible(false);
@@ -51,7 +54,7 @@ bool GroupScannerPopup::init() {
 
     this->m_prevPageMenu = CCMenu::create();
     this->m_prevPageMenu->setID("previous-page-menu");
-    this->m_prevPageMenu->setPositionX(80.f);
+    this->m_prevPageMenu->setPositionX(winSize.width / 2 - 210.f);
     this->addChild(this->m_prevPageMenu);
     this->m_prevPageMenu->setVisible(false);
 
