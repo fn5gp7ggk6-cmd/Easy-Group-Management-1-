@@ -16,8 +16,8 @@ class $modify(SetupTriggerPopup) {
         );
     }
 
-    bool init(EffectGameObject* trigger, CCArray* triggers, float width, float height, int background) {
-        if (!SetupTriggerPopup::init(trigger, triggers, width, height, background)) return false;
+    bool init(EffectGameObject* trigger, CCArray* triggers, float width, float height, int background, float verticalOffset) {
+        if (!SetupTriggerPopup::init(trigger, triggers, width, height, background, verticalOffset)) return false;
 
         if (!Mod::get()->getSettingValue<bool>("show-last-group-label")) return true;
         
