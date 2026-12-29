@@ -156,8 +156,11 @@ class $modify(TransferPauseLayer, EditorPauseLayer) {
     bool init(LevelEditorLayer* layer) {
         if (!EditorPauseLayer::init(layer)) return false;
 
-        auto menu = this->getChildByID("guidelines-menu");
-        if (!menu) return true;
+        auto winSize = CCDirector::get()->getWinSize();
+        auto menu = CCMenu::create();
+        menu->setID("transfer-group-menu"_spr);
+        menu->setPosition({winSize.width / 2 + 30.f, winSize.height - 25.f});
+        this->addChild(menu, 10);
 
         auto button = CCMenuItemSpriteExtra::create(
             CircleButtonSprite::create(
@@ -170,7 +173,6 @@ class $modify(TransferPauseLayer, EditorPauseLayer) {
         );
         button->setID("transfer-group-button"_spr);
         menu->addChild(button);
-        menu->updateLayout();
         return true;
     }
 
