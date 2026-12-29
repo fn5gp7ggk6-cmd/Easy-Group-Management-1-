@@ -17,8 +17,11 @@ class $modify(HookedEditorPauseLayer, EditorPauseLayer) {
         
         auto winSize = CCDirector::get()->getWinSize();
 
-        auto guidelinesMenu = this->getChildByID("guidelines-menu");
-        
+        auto menu = CCMenu::create();
+        menu->setID("group-scan-menu"_spr);
+        menu->setPosition({winSize.width / 2 - 30.f, winSize.height - 25.f});
+        this->addChild(menu, 10);
+
         auto scanBtn = CCMenuItemSpriteExtra::create(
             CircleButtonSprite::create(
                 CCLabelBMFont::create("Wasted Groups", "bigFont.fnt", 10),
@@ -29,10 +32,7 @@ class $modify(HookedEditorPauseLayer, EditorPauseLayer) {
             menu_selector(HookedEditorPauseLayer::onScanBtn)
         );
         scanBtn->setID("group-scan-button");
-        scanBtn->setPosition(winSize / 2);
-        guidelinesMenu->addChild(scanBtn);
-
-        guidelinesMenu->updateLayout();
+        menu->addChild(scanBtn);
 
         return true;
     }
